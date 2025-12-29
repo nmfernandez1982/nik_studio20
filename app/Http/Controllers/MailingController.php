@@ -6,6 +6,7 @@ use App\Models\Mailing;
 use App\Models\Mails;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\nikMailable;
+use App\Mail\nikMailableEmpresa;
 use Illuminate\Support\Facades\DB;
 
 
@@ -28,37 +29,42 @@ class MailingController extends Controller
                 );
     }
 
-public function enviarMails(Request $request)
-{
-    $selectedIds = $request->input('selected_ids');
-
-    if ($selectedIds) {
-        foreach ($selectedIds as $id) {
-            $mailData = Mails::find($id); // Obtener el registro del correo por ID
-            //$mailData = Mails::where('id', $id)->where('habilitado', true);
-
-            if ($mailData) {
-                $data = [
-                    'email' => $mailData->email,
-                    'ciudad' => $mailData->ciudad,
-                    // Añade aquí otros datos que quieras enviar al correo
-                ];
-
-                // Enviar el correo
-                Mail::to($mailData->email)->send(new nikMailable($data));
-                // Llamar al método store en MailinkController
-                $mailinkController = new MailingController();
-                $mailinkController->store($mailData->id); // Llama al método y pasa el ID
-
-                
+    public function enviarMails(Request $request)
+    {
+        $selectedIds = $request->input('selected_ids');
+    
+        if ($selectedIds) {
+            foreach ($selectedIds as $id) {
+                $mailData = Mails::find($id); // Obtener el registro del correo por ID
+    
+                if ($mailData) {
+                    $data = [
+                        'email' => $mailData->email,
+                        'ciudad' => $mailData->ciudad,
+                        'persona'=> $mailData->Persona
+                        // Añade aquí otros datos que quieras enviar al correo
+                    ];
+    
+                    // Determinar si es empresa y seleccionar el Mailable correspondiente
+                    if ($mailData->es_empresa) {
+                        // Mail para empresas
+                        Mail::to($mailData->email)->send(new nikMailableEmpresa($data));
+                    } else {
+                        // Mail para personas
+                        Mail::to($mailData->email)->send(new nikMailable($data));
+                    }
+    
+                    // Llamar al método store en MailinkController
+                    $mailinkController = new MailingController();
+                    $mailinkController->store($mailData->id); // Llama al método y pasa el ID
+                }
             }
+    
+            return redirect()->back()->with('mensaje', 'Correos enviados con éxito')->with('color', 'success');
         }
-
-        return redirect()->back()->with('mensaje', 'Correos enviados con éxito')->with('color', 'success');
+    
+        return redirect()->back()->with('mensaje', 'No se seleccionó ningún correo')->with('color', 'warning');
     }
-
-    return redirect()->back()->with('mensaje', 'No se seleccionó ningún correo')->with('color', 'warning');
-}
 
 
     /**

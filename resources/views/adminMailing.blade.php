@@ -18,7 +18,8 @@
                     <th>Mail</th>                    
                     <th>Usuario</th>
                     <th>Ciudad</th>
-                    <th>Fecha Ultimo Envio</th>       
+                    <th>Fecha Ultimo Envio</th>  
+                    <th>Empresa</th>     
                     <th>habilitado</th>               
                 </tr>
             </thead>
@@ -33,6 +34,8 @@
                         <td class="bg-primary text-white rounded text-center" data-fecha-envio="{{ $mail->fecha_de_envio }}">
                             {{ $mail->fecha_de_envio }}
                         </td>
+                        <td>{{ $mail->es_empresa ? 'Sí' : 'No' }}</td>                
+
                         <td>{{ $mail->habilitado ? 'Sí' : 'No' }}</td>                
                     </tr>
                 @endforeach

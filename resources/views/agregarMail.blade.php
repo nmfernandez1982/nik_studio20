@@ -20,6 +20,12 @@
                 <input type="text" name="usuario"
                        value="{{ old('usuario') }}"
                        class="form-control">
+                <br>
+                Es empresa: <br>
+                <select name="es_empresa" class="form-control">
+                    <option value="1" {{ old('es_empresa') == '1' ? 'selected' : '' }}>Sí</option>
+                    <option value="0" {{ old('es_empresa') == '0' ? 'selected' : '' }}>No</option>
+                </select>
                 <br>                
                 <button class="btn btn-primary mb-3">Agregar Mail</button>
                 <a href="/adminMails" class="btn btn-outline-secondary mb-3">Volver</a>
@@ -35,4 +41,4 @@
                 </ul>
             </div>
         @endif       
-   @endsection
+@endsection

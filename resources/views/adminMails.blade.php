@@ -17,6 +17,7 @@
                     <th>Mail</th>
                     <th>Ciudad</th>
                     <th>Usuario</th>
+                    <th>Empresa</th>
                     <th colspan="2">
                         <a href="/agregarMail" class="btn btn-primary">
                             Agregar
@@ -31,6 +32,8 @@
                     <td>{{ $mail->email }}</td>
                     <td>{{ $mail->ciudad }}</td>
                     <td>{{ $mail->Persona}}</td>
+                    <td>{{ $mail->es_empresa ? 'Sí' : 'No' }}</td>
+
                     <td>
                         <a href="/modificarMail/{{ $mail->id }}" class="btn btn-warning">
                             Modificar

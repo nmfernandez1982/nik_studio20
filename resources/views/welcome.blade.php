@@ -66,6 +66,7 @@
                         <div class="card p-4 text-center">
                             <h5>Formacion</h5>
                             <p>Somos un equipo de personas que buscamos la mejor experiencia de aprendizaje en tecnología. Te acompañamos en tu formación de manera personalizada, con grupos reducidos para ayudarte a desarrollar todo tu potencial.</p>
+                           <a href="#nuestrosCursos" class="btn btn-primary">Nuestros Cursos</a>
                         </div>
                     </div>
                 </div>
@@ -116,6 +117,73 @@
                 </div>
             </section>
         </section>   
+
+        <section class="py-5" id="nuestrosCursos">
+            <h2 class="section-title text-center">Nuestros Cursos</h2>
+            <br>
+          <div class="container">             
+                    <div class="rectangle">
+                        <div class="half left" style="display: inline">
+                                <i class="fab fa-html5" style="font-size: 3em;  margin-top: 15px" ></i>
+                                <span style="font-size: 24px; font-weight: bold; ">+</span>
+                                 <i class="fa-brands fa-css3-alt" style="font-size: 3em;"></i>                                 
+                                 <a href="#" class="btn btn-primary" style="margin-top: 10px">Temario</a>  
+                        </div>
+                        <div class="half right">
+                            
+                            <div class="top">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                                <div style="padding-left: 10px">12 Clases</div>                                 
+                            </div>
+                        <div class="bottom">
+                            <i class="fa-regular fa-clock"></i>
+                             <div style="padding-left: 10px">2 horas</div> 
+                        </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rectangle">
+                        <div class="half left"></div>
+                        <div class="half right">
+                        <div class="top"></div>
+                        <div class="bottom"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="rectangle">
+                        <div class="half left"></div>
+                        <div class="half right">
+                        <div class="top"></div>
+                        <div class="bottom"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="rectangle">
+                        <div class="half left"></div>
+                        <div class="half right">
+                        <div class="top"></div>
+                        <div class="bottom"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="rectangle">
+                        <div class="half left"></div>
+                        <div class="half right">
+                        <div class="top"></div>
+                        <div class="bottom"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="rectangle">
+                        <div class="half left"></div>
+                        <div class="half right">
+                        <div class="top"></div>
+                        <div class="bottom"></div>
+                        </div>
+                    </div>
+                    </div>
+            </div>        
+        </section>
     
     
         <section class="py-5" id="contacto">
@@ -153,6 +221,7 @@
                             <li><a href="#servicios" class="text-white">Servicios</a></li>
                             <li><a href="#tecnologias" class="text-white">Tecnologías</a></li>
                             <li><a href="#contacto" class="text-white">Contacto</a></li>
+                            <li><a href="cursos" class="text-white">Nuestros Cursos</a></li>
                         </ul>
                     </div>
                     <div class="col-md-4">
