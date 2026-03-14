@@ -18,14 +18,17 @@ class MailingController extends Controller
      */
     public function index()
     {
-          $mails = Mails::leftJoin(DB::raw("(SELECT mails_id, MAX(fecha_de_envio) as fecha_de_envio 
-        FROM mailing 
-        GROUP BY mails_id) as latest_mailing"), 'mails.id', '=', 'latest_mailing.mails_id')
-      ->select('mails.*', 'latest_mailing.fecha_de_envio')
-      ->paginate(10); // Cambia 10 por el número de resultados que deseas por página
-        return view('adminMailing',
-                    [ 'mails' => $mails ]
-                );
+        $perPage = env('PAGINATION_MAILS', 10);
+
+        $mails = Mails::leftJoin(DB::raw("(SELECT mails_id, MAX(fecha_de_envio) as fecha_de_envio 
+            FROM mailing 
+            GROUP BY mails_id) as latest_mailing"), 'mails.id', '=', 'latest_mailing.mails_id')
+            ->select('mails.*', 'latest_mailing.fecha_de_envio')
+            ->paginate($perPage);
+
+        return view('adminMailing', [
+            'mails' => $mails
+        ]);
     }
 
 public function enviarMails(Request $request)

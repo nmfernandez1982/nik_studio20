@@ -54,7 +54,7 @@
     <header>
         <h3></h3>
         <p>Estimados colegas y miembros de la comunidad de {{ $data['ciudad'] }}</p>
-        <p>Hoy quiero resaltar la importancia de las capacitaciones que ofrecemos para la ciudadanía y el personal de nuestra repartición. Estas iniciativas están diseñadas para proporcionar las herramientas y conocimientos necesarios para enfrentar los desafíos actuales.</p>
+        <p>Hoy quiero resaltar la importancia de las capacitaciones que ofrecemos para la ciudadanía y el personal de su repartición. Estas iniciativas están diseñadas para proporcionar las herramientas y conocimientos necesarios para enfrentar los desafíos actuales.</p>
         <p>Al capacitarnos, no solo mejoramos nuestras habilidades técnicas, sino que también fomentamos el desarrollo personal y profesional. Invertir en capacitación es invertir en un futuro más próspero y en un servicio más eficiente.</p>
         <p>Los invito a aprovechar estas oportunidades y a trabajar juntos por una comunidad más preparada y comprometida.</p>
         <p>¡Muchas gracias!</p>
