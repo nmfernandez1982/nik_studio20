@@ -31,37 +31,36 @@ class MailingController extends Controller
         ]);
     }
 
-public function enviarMails(Request $request)
-{
-    $selectedIds = $request->input('selected_ids');
+        public function enviarMails(Request $request)
+        {
+            $selectedIds = $request->input('selected_ids');
 
-    if ($selectedIds) {
-        foreach ($selectedIds as $id) {
-            $mailData = Mails::find($id); // Obtener el registro del correo por ID
-            //$mailData = Mails::where('id', $id)->where('habilitado', true);
+            if ($selectedIds) {
+                foreach ($selectedIds as $id) {
+                    $mailData = Mails::find($id); // Obtener el registro del correo por ID
+                    
+                    // Verificar que exista y que esté habilitado
+                    if ($mailData && $mailData->habilitado) {
+                        $data = [
+                            'email' => $mailData->email,
+                            'ciudad' => $mailData->ciudad,
+                            // Añade aquí otros datos que quieras enviar al correo
+                        ];
 
-            if ($mailData) {
-                $data = [
-                    'email' => $mailData->email,
-                    'ciudad' => $mailData->ciudad,
-                    // Añade aquí otros datos que quieras enviar al correo
-                ];
+                        // Enviar el correo
+                        Mail::to($mailData->email)->send(new nikMailable($data));
 
-                // Enviar el correo
-                Mail::to($mailData->email)->send(new nikMailable($data));
-                // Llamar al método store en MailinkController
-                $mailinkController = new MailingController();
-                $mailinkController->store($mailData->id); // Llama al método y pasa el ID
+                        // Llamar al método store en MailingController
+                        $mailinkController = new MailingController();
+                        $mailinkController->store($mailData->id);
+                    }
+                }
 
-                
+                return redirect()->back()->with('mensaje', 'Correos enviados con éxito')->with('color', 'success');
             }
+
+            return redirect()->back()->with('mensaje', 'No se seleccionó ningún correo')->with('color', 'warning');
         }
-
-        return redirect()->back()->with('mensaje', 'Correos enviados con éxito')->with('color', 'success');
-    }
-
-    return redirect()->back()->with('mensaje', 'No se seleccionó ningún correo')->with('color', 'warning');
-}
 
 
     /**

@@ -22,7 +22,7 @@
         .header {
             text-align: center;
             padding: 20px;
-            background-color: #343a40;
+            background-color: #1E3A8A;
             color: white;
         }
         .section {
@@ -44,7 +44,7 @@
             padding: 10px 20px;
             margin: 10px 0;
             background-color: #007bff;
-            color: white;
+            color: white !important;
             text-decoration: none;
             border-radius: 5px;
         }
@@ -77,7 +77,7 @@
         <div class="footer">
             <p>Contáctanos para más información.</p>
             <a href="mailto:comercial@nik-studio.com.ar" class="button">Enviar un Correo</a>
-            <p>© 2024 Nik-Studio. Todos los derechos reservados.</p>
+            <p>© 2026 Nik-Studio. Todos los derechos reservados.</p>
         </div>
     </div>
 </body>
